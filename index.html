@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>롯데 자이언츠 선수 랜덤 뽑기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:30px 15px;background:#f2f4f8;color:#041e42;font-family:Arial,sans-serif;text-align:center}.container{max-width:420px;margin:auto}h1{font-size:25px;margin:0 0 25px}.card,.auto-box{background:white;border-radius:18px;padding:25px 18px;margin:18px 0;box-shadow:0 3px 12px #0001}#playerName{font-size:36px;font-weight:bold;margin:15px 0;min-height:45px}#autoCount,#status{color:#d00f31;font-weight:bold;min-height:22px;margin:12px 0}button,select{font-size:16px;padding:13px;border-radius:10px}button{border:0;background:#041e42;color:white;font-weight:bold;cursor:pointer}#pickButton,#resetButton{width:100%}#autoButton{background:#d00f31;min-width:90px}#resetButton{background:#ddd;color:#333}button:disabled{opacity:.5;cursor:not-allowed}.control-row{display:flex;gap:8px}select{flex:1;min-width:0;border:1px solid #ccc;background:white}h2{font-size:19px;margin:0 0 15px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>⚾ 롯데 자이언츠 선수 랜덤 뽑기</h1>
+<p>뽑은 횟수 <strong id="count">0</strong>회</p>
+<div class="card"><div id="playerName">?</div><div id="autoCount"></div><button id="pickButton">랜덤 뽑기</button></div>
+<div class="auto-box"><h2>자동 뽑기</h2><div class="control-row"><select id="targetPlayer"></select><button id="autoButton">돌리기</button></div><div id="status"></div></div>
+<button id="resetButton">처음부터 다시하기</button>
+</div>
+<script>
+const lineup = '강성우 강승구 고승민 구승민 김강현 김규민 김기준 김동혁 김동현 김세민 김시후 김영준 김원중 김주완 김진욱 김진호 김창훈 김태균 김한결 김현수 나균안 나승엽 남해담 노진혁 레이예스 박건우 박근서 박서진 박세웅 박세진 박승욱 박재엽 박정민 박준우 박진 박찬형 박하늘 배종윤 서하은 소한빈 손성빈 손호영 송재영 신동건 신윤후 원지우 유강남 유제모 윤동희 윤성빈 윤승민 이병준 이서준 이선우 이승헌 이영재 이준서 이지훈 이진하 이태연 이현민 임성준 임지열 장두성 장세진 전미르 전민재 전준우 정대선 정문혁 정보근 정우준 정현수 조민영 조세진 진승현 최수완 최이준 최준용 하준서 하혜성 한동희 한태양 한현희 현도훈 홍민기 홍서연 황성빈'.split(' ');
+const $=id=>document.getElementById(id);
+const select=$('targetPlayer');
+lineup.forEach(name=>select.add(new Option(name,name)));
+let count=0,timer=null;
+function draw(){const player=lineup[Math.floor(Math.random()*lineup.length)];$('playerName').textContent=player;$('count').textContent=(++count).toLocaleString();return player;}
+function stop(){clearInterval(timer);timer=null;select.disabled=false;$('pickButton').disabled=false;$('autoButton').disabled=false;$('autoButton').textContent='돌리기';}
+$('pickButton').onclick=()=>{if(timer!==null)return;$('autoCount').textContent='';$('status').textContent='';draw();$('pickButton').textContent='다시 뽑기';};
+$('autoButton').onclick=()=>{if(timer!==null)return;const target=select.value;let round=0;select.disabled=true;$('pickButton').disabled=true;$('autoButton').disabled=true;$('autoButton').textContent='돌리는 중...';$('autoCount').textContent='';$('status').textContent='목표 선수를 찾는 중...';timer=setInterval(()=>{round++;if(draw()===target){stop();$('autoCount').textContent=round.toLocaleString()+'회 만에 등장!';$('status').textContent=target+' 등장!';$('pickButton').textContent='다시 뽑기';}},50);};
+$('resetButton').onclick=()=>{stop();count=0;$('count').textContent='0';$('playerName').textContent='?';$('autoCount').textContent='';$('status').textContent='';$('pickButton').textContent='랜덤 뽑기';};
+</script>
+</body>
+</html>
